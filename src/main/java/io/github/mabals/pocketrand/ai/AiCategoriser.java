@@ -64,7 +64,7 @@ public class AiCategoriser {
                 """);
         for (int i = 0; i < batch.size(); i++) {
             Item item = batch.get(i);
-            prompt.append(i).append(": ").append(item.description())
+            prompt.append(i).append(": ").append(SensitiveData.mask(item.description()))
                   .append(" | ").append(item.amount().toPlainString()).append('\n');
         }
 

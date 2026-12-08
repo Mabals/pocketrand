@@ -29,7 +29,6 @@ public class PdfStatementExtractor {
     private static final Pattern STARTS_WITH_DATE = Pattern.compile(
             "^\\s*(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/.\\-]\\d{1,2}([/.\\-]\\d{2,4})?|\\d{1,2}\\s+[A-Za-z]{3,9}(\\s+\\d{4})?)\\b");
     // 8 or more digits in a row: likely an account, card or reference number
-    private static final Pattern LONG_NUMBER = Pattern.compile("\\b\\d{8,}\\b");
     private static final Pattern YEAR = Pattern.compile("\\b(20\\d{2})\\b");
 
     private final GeminiClient gemini;
@@ -56,7 +55,7 @@ public class PdfStatementExtractor {
 
         List<String> lines = text.lines()
                 .filter(line -> STARTS_WITH_DATE.matcher(line).find())
-                .map(line -> LONG_NUMBER.matcher(line).replaceAll("[number removed]"))
+                .map(SensitiveData::mask)
                 .toList();
         if (lines.isEmpty()) {
             throw new IllegalArgumentException("No transaction lines found in this PDF");
